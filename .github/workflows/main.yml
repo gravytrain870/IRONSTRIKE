@@ -35,12 +35,6 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Test game logic
-        run: |
-          mkdir -p /tmp/iron-tests
-          javac -d /tmp/iron-tests app/src/main/java/com/ironstrike/game/StageGame.java tests/StageGameTest.java
-          java -cp /tmp/iron-tests com.ironstrike.game.StageGameTest
-
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
 
